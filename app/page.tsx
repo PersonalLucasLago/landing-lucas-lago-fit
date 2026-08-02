@@ -8,18 +8,18 @@ const instagram = "https://www.instagram.com/lucaslago.fit/";
 const screens = [
   { src: "/assets/screen-home.jpeg", label: "Home", title: "Sua evolução começa hoje.", copy: "Organize sua rotina e acompanhe sua evolução diariamente." },
   { src: "/assets/screen-workout.jpeg", label: "Meu Treino", title: "Treinos organizados.", copy: "Divisão semanal e acompanhamento simples para sua rotina." },
-  { src: "/assets/screen-login.jpeg", label: "Login", title: "Acesse de qualquer lugar.", copy: "Continue exatamente de onde parou, em qualquer dispositivo." },
-  { src: "/assets/screen-progress.jpeg", label: "Evolução", title: "Acompanhe cada conquista.", copy: "Fotos privadas, histórico, calendário e evolução contínua." },
-  { src: "/assets/screen-complete.jpeg", label: "Treino concluído", title: "Celebre cada vitória.", copy: "XP, sequência, motivação e histórico a cada treino concluído." },
   { src: "/assets/screen-community.jpeg", label: "Comunidade", title: "Evolua junto com a comunidade.", copy: "Compartilhe conquistas, tire dúvidas e incentive outros alunos." },
+  { src: "/assets/screen-progress.jpeg", label: "Evolução", title: "Acompanhe cada conquista.", copy: "Fotos privadas, histórico, calendário e evolução contínua." },
+  { src: "/assets/screen-login.jpeg", label: "Login", title: "Acesse de qualquer lugar.", copy: "Continue exatamente de onde parou, em qualquer dispositivo." },
+  { src: "/assets/screen-complete.jpeg", label: "Treino concluído", title: "Celebre cada vitória.", copy: "XP, sequência, motivação e histórico a cada treino concluído." },
 ];
 const productTabs = [
   ["Home", "Constância, sequência semanal e histórico em uma visão clara.", 0],
   ["Meu Treino", "Treinos organizados, divisão semanal e fácil acompanhamento.", 1],
-  ["Login", "Acesse sua conta de qualquer lugar e continue de onde parou.", 2],
+  ["Login", "Acesse sua conta de qualquer lugar e continue de onde parou.", 4],
   ["Evolução", "Fotos privadas, comparação corporal, histórico e calendário.", 3],
-  ["Treino concluído", "XP, histórico, sequência e motivação após cada treino.", 4],
-  ["Comunidade", "Publique, curta, acompanhe e incentive outros alunos.", 5],
+  ["Treino concluído", "XP, histórico, sequência e motivação após cada treino.", 5],
+  ["Comunidade", "Publique, curta, acompanhe e incentive outros alunos.", 2],
 ] as const;
 const resources = [
   ["▦", "Meu Treino", "Sua rotina organizada e acessível."],
@@ -45,13 +45,13 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [slide, setSlide] = useState(0);
+  const [demoFrame, setDemoFrame] = useState(0);
   const [activeTab, setActiveTab] = useState(0);
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide((value) => (value + 1) % screens.length), 4000);
+    const timer = window.setInterval(() => setDemoFrame((value) => (value + 1) % screens.length), 4000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -92,12 +92,18 @@ export default function Home() {
         <div className="v4-actions"><a className="v4-cta" href={appUrl} target="_blank" rel="noreferrer">Quero fazer parte <span>↗</span></a><a className="v4-secondary" href="#produto">Conhecer o aplicativo <span>↓</span></a></div>
         <div className="v4-proof"><span>✓ Acesso pelo navegador</span><span>✓ Experiência responsiva</span><span>✓ Comunidade interna</span></div>
       </div>
-      <div className="v4-device-stage" data-reveal>
-        <div className="device-ring one" /><div className="device-ring two" />
-        <div className="v4-phone"><div className="v4-island" /><div className="v4-phone-screen">{screens.map((screen, index) => <Image key={screen.src} className={slide === index ? "active" : ""} src={screen.src} alt={screen.label} width={702} height={1576} priority={index === 0} sizes="(max-width: 760px) 210px, 285px" />)}</div><div className="device-shine" /></div>
-        <div className="device-chip chip-a"><small>Sequência atual</small><strong>12 dias <b>🔥</b></strong></div>
-        <div className="device-chip chip-b"><small>Evolução semanal</small><strong>+18%</strong><i><b /></i></div>
-        <div className="device-story" aria-live="polite"><small>{screens[slide].label}</small><strong>{screens[slide].title}</strong><p>{screens[slide].copy}</p><div>{screens.map((screen,index)=><button key={screen.label} onClick={()=>setSlide(index)} className={slide===index?"active":""} aria-label={`Mostrar ${screen.label}`} />)}</div></div>
+      <div className="app-demo-stage" data-reveal aria-label="Demonstração automática do aplicativo">
+        <div className="app-demo-aura" />
+        <div className="app-device-zone">
+          <div className="app-device">
+            <div className="app-device-island" />
+            <div className="app-device-screen">{screens.map((screen, index) => <Image key={screen.src} className={demoFrame === index ? "visible" : ""} src={screen.src} alt={screen.label} width={702} height={1576} priority sizes="(max-width: 768px) 230px, 285px" />)}</div>
+            <div className="app-device-glass" />
+          </div>
+          <div className="app-demo-card card-sequence"><small>Sequência atual</small><strong>12 dias <b>🔥</b></strong></div>
+          <div className="app-demo-card card-progress"><small>Evolução semanal</small><strong>+18%</strong><i><b /></i></div>
+        </div>
+        <div className="app-demo-card card-summary"><small>Demonstração do aplicativo</small><strong>Telas reais. Experiência completa.</strong><p>Acompanhe sua rotina em qualquer dispositivo.</p></div>
       </div>
     </section>
 

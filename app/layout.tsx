@@ -20,5 +20,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><head><link rel="preload" as="image" href="/assets/screen-home.jpeg" /></head><body className={GeistSans.variable}>{children}</body></html>;
+  return <html lang="pt-BR"><head>{["home","workout","community","progress","login","complete"].map((name)=><link key={name} rel="preload" as="image" href={`/assets/screen-${name}.jpeg`} />)}</head><body className={GeistSans.variable}>{children}</body></html>;
 }
