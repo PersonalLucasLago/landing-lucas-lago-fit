@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { headers } from "next/headers";
 import "./globals.css";
-
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -22,5 +20,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><head><link rel="preload" as="image" href="/assets/screen-home.jpeg" /></head><body className={geist.variable}>{children}</body></html>;
+  return <html lang="pt-BR"><head><link rel="preload" as="image" href="/assets/screen-home.jpeg" /></head><body className={GeistSans.variable}>{children}</body></html>;
 }

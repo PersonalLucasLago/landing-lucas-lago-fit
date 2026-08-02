@@ -61,3 +61,4 @@ footer{grid-template-columns:.65fr 1fr;align-items:start}footer .legal{grid-colu
 @media(max-width:1000px){.screen-gallery{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.v4-device-stage{min-height:650px}.device-story{bottom:0}.screen-gallery{grid-template-columns:repeat(2,1fr)}.modal-arrow{top:auto;bottom:18px}.modal-arrow.left{left:34%}.modal-arrow.right{right:34%}}
 @media(max-width:520px){.v4-device-stage{min-height:620px}.device-story{bottom:4px;width:100%}.screen-gallery{grid-template-columns:1fr}.screen-gallery button{padding:13px}.screen-modal{padding:20px}.screen-modal>img{max-width:94vw;max-height:84vh}.modal-x{top:14px;right:14px}.modal-arrow.left{left:30%}.modal-arrow.right{right:30%}}
+body{--font-geist:var(--font-geist-sans)}
